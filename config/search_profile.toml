@@ -1,0 +1,143 @@
+# Thrive Scholars project test (scholar coaching). Search profile for the current test case.
+# Edit this file to change filters, titles, or sources.
+# Hard-filter thresholds here are enforced by jobsearch/rules/*.py and covered by tests.
+
+[candidate]
+home_state = "New Mexico"
+home_state_abbr = "NM"
+country = "United States"
+timezone = "America/Denver"
+
+[salary]
+single_min = 100000          # a single advertised salary must be >= this
+range_lower_min = 90000      # range lower bound must be >= this
+range_upper_gt = 100000      # range upper bound must be STRICTLY greater than this
+hourly_conversion_approved = false   # hourly/contract roles are held separately
+
+[certifications]
+# Certifications allowed to be required before hire.
+allowed_prehire = ["salesforce administrator", "salesforce business analyst"]
+
+# ---------------- Track A (approved) ----------------
+[[titles]]
+track = "A"
+family = "A1 Salesforce Administrator"
+include = [
+  'salesforce\s+(platform\s+)?(admin|administrator|administration)',
+  '(admin|administrator)\s*[,\-–(:]\s*salesforce',
+  'sfdc\s+(admin|administrator)',
+]
+
+[[titles]]
+track = "A"
+family = "A2 Salesforce Business / Systems Analyst"
+include = [
+  'salesforce\s+(business\s+systems?|business|systems?|crm)\s+analyst',
+  '(business\s+systems?|business|systems?)\s+analyst\s*[,\-–(:|]\s*.*salesforce',
+  'business\s+systems?\s+analyst',          # generic BSA: requires Salesforce in description (see require_salesforce_in_text)
+]
+
+# ---------------- Track B (approved) ----------------
+[[titles]]
+track = "B"
+family = "B1 CRM Administrator / CRM Systems Manager"
+include = [
+  'crm\s+(admin|administrator|systems?\s+(administrator|manager)|manager)',
+]
+
+[[titles]]
+track = "B"
+family = "B2 Advancement Systems / Advancement Services / Development Operations"
+include = [
+  'advancement\s+(systems|services|operations|database|data)',
+  'development\s+operations\s+(manager|director|lead|specialist)',
+  'fundraising\s+operations',
+  'development\s+(systems|database)\s+(manager|administrator)',
+]
+
+[[titles]]
+track = "B"
+family = "B3 Salesforce Reporting / CRM Data Analyst or Manager"
+include = [
+  'salesforce\s+(reporting|data)\s+(analyst|manager|specialist)',
+  'crm\s+(data|reporting)\s+(analyst|manager|specialist)',
+  'crm\s+analyst',
+]
+
+[[titles]]
+track = "B"
+family = "B4 Fundraising / Donor Database Manager"
+include = [
+  '(donor|fundraising|gift)\s+(database|data|systems?)\s+(manager|administrator|analyst)',
+  'database\s+(manager|administrator)',  # requires fundraising + Salesforce context in text
+]
+
+# ---------------- Skills-based matching ----------------
+# Also keep jobs whose title is NOT in the title families above, when the posting still fits:
+#   1. the required keywords appear in the listing (all of them, or at least one: see the rule), and
+#   2. the posting mentions at least minimum_skills_matched of the skills in config/experience_profile.toml.
+# Kept jobs then go through every normal rule and are marked "(skills match)" in the results.
+# Title exclusions (title_rules.exclude below) still apply.
+# Edit the keywords the same way as titles: each word in quotes, commas between, inside brackets.
+# The keywords are also added to the search words, and to the web search (2 more Tavily searches).
+[skills_matching]
+on = true
+required_keywords = ["Salesforce", "NPSP"]
+required_keywords_rule = "all"     # "all" = every keyword must appear; "any" = at least one
+minimum_skills_matched = 3
+
+# ---------------- How many jobs to look through ----------------
+# Some sites offer more jobs than they send at once. These numbers say how many to read.
+# Bigger numbers find a few more jobs but make each search longer (GitHub stops a search after 60
+# minutes). On 2026-11-06 these defaults read 3,763 listings in about 11 minutes, without the web search.
+[search_size]
+newest_jobs_per_site = 1000    # Himalayas' and The Muse's newest jobs (any title), 20 per page
+jobs_per_search_word = 200     # Himalayas results for each search word, 20 per page
+jobicy_max_jobs = 5000         # Jobicy, 100 per page; it stops when there are no more (748 US remote jobs on 2026-11-06)
+
+[title_rules]
+# Any title matching these is not considered (unrelated roles that merely mention Salesforce).
+exclude = [
+  'developer', 'engineer', 'architect', 'account\s+executive', 'sales\s+representative',
+  'intern\b', 'internship', 'recruiter', 'devops', 'consultant', 'marketing\s+manager',
+  'revenue\s+operations', 'revops',
+  'hubspot', 'dynamics', 'zoho', 'netsuite', 'blackbaud', 'raiser.?s\s+edge', 'workday', 'servicenow',
+]
+# Title words to skip, in plain words (easier than the patterns above). Only the job TITLE is
+# checked; the rest of the posting is ignored. Capitalization does not matter; whole words or
+# phrases only ("Intern" does not skip "Internship"). Also applies to skills-based matches.
+# EXAMPLE: exclude_words = ["Major Gifts", "Partnerships"]
+exclude_words = []
+# Families whose titles are generic: posting text must mention Salesforce.
+require_salesforce_in_text = true
+# B2/B4 also require fundraising context words in the text.
+fundraising_context = ['fundrais', 'donor', 'advancement', 'philanthrop', 'gift', 'development office', 'npsp', 'nonprofit success pack']
+
+
+[employer_rules]
+# Employers to skip: jobs from these employers are never shown, and their careers pages are not read.
+# Capitalization does not matter. Whole words: "Acme" skips "Acme Corp" and "Acme Health", not "Acmeworks".
+# EXAMPLE: exclude = ["Acme Staffing"]
+exclude = []
+
+[search]
+# Keywords used against discovery sources that support search.
+queries = [
+  "Salesforce Administrator", "Salesforce Admin", "Salesforce Business Analyst",
+  "Salesforce Business Systems Analyst", "Salesforce Systems Analyst",
+  "CRM Administrator", "CRM Manager Salesforce", "Advancement Services Salesforce",
+  "Advancement Systems", "Development Operations Salesforce", "Salesforce Data Analyst",
+  "Salesforce Reporting Analyst", "Donor Database Manager", "NPSP",
+]
+
+[http]
+user_agent = "job-search-automation/1.0 (Thrive Scholars scholar-coaching project test; contact via repository owner)"
+min_interval_seconds = 1.5    # per-host rate limit
+max_retries = 4
+timeout_seconds = 25
+respect_robots_for_html = true
+
+[sources]
+# ATS boards operated by recruiting intermediaries posting on behalf of unnamed clients.
+# Their postings are treated as third-party (never employer-direct) and cannot qualify alone.
+intermediary_boards = ["jobgether", "hirehangar"]

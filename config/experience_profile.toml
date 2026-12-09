@@ -1,0 +1,122 @@
+# Thrive Scholars project test (scholar coaching): test-case experience profile.
+# Approved experience profile (2026-10-31). Derived only from the user's LinkedIn
+# Experience section. Contains no contact details. "demonstrated" = explicitly stated;
+# "transferable" = inferred. Anything absent here is "not documented", not "lacking".
+
+[tenure]
+salesforce_periods = [
+  { employer = "IDEA Public Schools", start = "2023-10", end = "2025-12" },
+  { employer = "Thrive Scholars", start = "2026", end = "present", note = "start month not stated" },
+]
+documented_salesforce_years_min = 2.25   # Oct 2023-Dec 2025 only; current role adds an unstated amount
+certifications_salesforce = []           # none listed
+
+[[skills]]
+name = "Salesforce administration & configuration"
+kind = "demonstrated"
+keywords = ['salesforce admin', 'administer salesforce', 'administration', 'configur', 'page layout', 'custom object', 'custom field', 'record type', 'user management', 'permission', 'profiles', 'security model', 'sharing']
+evidence = "Administered Salesforce; configured fundraising workflows, donor records, reporting; resolved access issues (IDEA, Thrive Scholars)."
+
+[[skills]]
+name = "NPSP customization"
+kind = "demonstrated"
+keywords = ['npsp', 'nonprofit success pack']
+evidence = "Customized NPSP via custom objects, rollups, report types, layouts (Thrive Scholars)."
+
+[[skills]]
+name = "Reports & dashboards"
+kind = "demonstrated"
+keywords = ['report', 'dashboard', 'report type', 'analytics']
+evidence = "Built dashboards/reports on donor retention, fundraising performance, regional revenue; scheduled reporting (IDEA, Thrive Scholars)."
+
+[[skills]]
+name = "Data quality & integrity"
+kind = "demonstrated"
+keywords = ['data quality', 'data integrity', 'data hygiene', 'deduplicat', 'duplicate', 'audit', 'data governance', 'data accuracy']
+evidence = "Resolved data-integrity issues using audit reports and record-change tracking (Thrive Scholars)."
+
+[[skills]]
+name = "Requirements gathering / translating business needs"
+kind = "demonstrated"
+keywords = ['requirement', 'business need', 'stakeholder', 'user stor', 'business process', 'process improvement']
+evidence = "Translated fundraising and finance requirements into Salesforce configurations (Thrive Scholars)."
+
+[[skills]]
+name = "Third-party integrations"
+kind = "demonstrated"
+keywords = ['integration', 'integrat', 'third-party', 'appexchange', 'api']
+evidence = "Managed/troubleshot GoFundMe Pro (Classy), Stripe, Benevity integrations with Salesforce (IDEA, Thrive Scholars)."
+
+[[skills]]
+name = "Workflow automation"
+kind = "demonstrated"
+keywords = ['automation', 'automate', 'workflow', 'power automate']
+evidence = "Designed automated workflows across Salesforce, Excel, Outlook, Power Automate (IDEA). Salesforce Flow not named."
+
+[[skills]]
+name = "Training & documentation"
+kind = "demonstrated"
+keywords = ['training', 'train users', 'documentation', 'sop', 'standard operating', 'user adoption', 'end user support', 'user support']
+evidence = "Trained fundraisers; authored end-to-end SOPs (IDEA, Thrive Scholars)."
+
+[[skills]]
+name = "Troubleshooting & support"
+kind = "demonstrated"
+keywords = ['troubleshoot', 'support ticket', 'issue resolution', 'bug', 'help desk', 'tier']
+evidence = "Identified and fixed Salesforce bugs; resolved configuration/access issues (IDEA, Thrive Scholars)."
+
+[[skills]]
+name = "Fundraising / advancement operations"
+kind = "demonstrated"
+keywords = ['fundrais', 'donor', 'gift', 'advancement', 'philanthrop', 'development operations', 'nonprofit']
+evidence = "Fundraising systems supporting $16.2M+ annual donations; gift processing; development operations (IDEA, CAC North Texas)."
+
+[[skills]]
+name = "Financial reconciliation"
+kind = "demonstrated"
+keywords = ['reconcil', 'finance', 'accounting', 'revenue']
+evidence = "Month-end fundraising reconciliation with accounting partners (Thrive Scholars, IDEA)."
+
+[[skills]]
+name = "Compliance-oriented investigation"
+kind = "transferable"
+keywords = ['compliance', 'regulatory', 'investigat']
+evidence = "CMS complaint/grievance compliance and investigations (Parkland Hospital); IRS-compliant gift records (IDEA)."
+
+[[skills]]
+name = "Excel / spreadsheet analysis"
+kind = "demonstrated"
+keywords = ['excel', 'spreadsheet']
+evidence = "Built Excel tools for Finance audits and pipeline forecasting (IDEA)."
+
+# Skills commonly requested in target roles that are NOT documented in the profile.
+[[gaps]]
+name = "Salesforce Flow / Process Builder"
+keywords = ['flow builder', 'salesforce flow', 'flows', 'process builder', 'record-triggered']
+[[gaps]]
+name = "Apex / Visualforce / LWC"
+keywords = ['apex', 'visualforce', 'lightning web component', 'lwc']
+[[gaps]]
+name = "SOQL / SQL"
+keywords = ['soql', 'sql']
+[[gaps]]
+name = "Data Loader / data migration tools"
+keywords = ['data loader', 'dataloader', 'data import wizard', 'data migration', 'demand tools', 'demandtools']
+[[gaps]]
+name = "CPQ"
+keywords = ['cpq']
+[[gaps]]
+name = "Agile / Scrum / Jira"
+keywords = ['agile', 'scrum', 'jira', 'sprint']
+[[gaps]]
+name = "Change management / deployment tooling (change sets, sandboxes, Copado, Gearset)"
+keywords = ['change set', 'sandbox', 'copado', 'gearset', 'deployment', 'release management', 'devops center']
+[[gaps]]
+name = "Middleware (MuleSoft, Boomi, Workato)"
+keywords = ['mulesoft', 'boomi', 'workato', 'informatica']
+[[gaps]]
+name = "Tableau / CRM Analytics"
+keywords = ['tableau', 'crm analytics', 'einstein analytics']
+[[gaps]]
+name = "Degree"
+keywords = ["bachelor", "master's", "degree"]
