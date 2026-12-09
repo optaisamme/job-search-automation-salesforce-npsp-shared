@@ -12,10 +12,6 @@ the employer's own posting, with notes on how well each job fits the experience 
 
 ## Project context
 
-This is Thrive Scholars work, not a personal project. It is a project test for Thrive
-Scholars' scholar coaching and, more broadly, for scholars: it evaluates whether an automated,
-job search (clear rules, checked application links, and notes on fit drawn from a person's
-own documented experience) can support career coaching.
 
 1. The current search profile (`config/search_profile.toml`) and experience profile
    (`config/experience_profile.toml`) are the test case used to build and validate the tool.
